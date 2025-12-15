@@ -72,16 +72,17 @@ epochs = 0
 
 while epochs < 20:
     for i in range(len(batches)):
+        lr = 0.1
         batch = batches[i]
         a_2, z_2, a_1, z_1 = forward_pass(batch)
         dw_2, db_2, dw_1, db_1, cost, accuracy = backprop(
             batch, a_2, z_2, a_1, z_1, y_batches[i]
         )
 
-        w_2 -= dw_2
-        b_2 -= db_2
-        w_1 -= dw_1
-        b_1 -= db_1
+        w_2 -= dw_2 * lr
+        b_2 -= db_2 * lr
+        w_1 -= dw_1 * lr
+        b_1 -= db_1 * lr
     print(f"COST AT EPOCH {epochs} = {cost}")
     print(f"ACCURACY AT EPOCH {epochs} = {accuracy}")
     epochs += 1
