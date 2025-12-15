@@ -7,9 +7,11 @@ from keras.datasets import mnist
 x_train = X_train.reshape(X_train.shape[0], -1)
 x_train = x_train / 255
 
-w_1 = np.random.randn(784, 128)  # 784 rows of 128 param weights
-b_1 = np.zeros(128)  # duh
-w_2 = np.random.randn(128, 10)  # 128 rows of 10 param weights
+w_1 = np.random.randn(784, 128) * np.sqrt(
+    2.0 / 784
+)  # He normalization to prevent exploding gradients
+b_1 = np.zeros(128)
+w_2 = np.random.randn(128, 10) * np.sqrt(2.0 / 128)
 b_2 = np.zeros(10)
 
 
