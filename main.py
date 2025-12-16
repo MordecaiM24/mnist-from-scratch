@@ -46,7 +46,10 @@ y_training = np.zeros((y_train.shape[0], 10))
 #     y_training[i][idx] = 1
 
 ## alternatively:
-y_training[np.arange(len(y_train)), y_train] = 1
+# y_training[np.arange(len(y_train)), y_train] = 1
+
+## also alternatively:
+y_training = np.eye(10)[y_train]
 
 
 def backprop(X, a_2, z_2, a_1, z_1, y):
